@@ -1,0 +1,91 @@
+
+version: 2
+
+models:
+  - name: slv_bookings
+    description: "Cleaned and standardized booking records."
+
+    columns:
+      - name: BOOKING_ID
+        description: "Unique identifier for each booking."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: LISTING_ID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('slv_listings')
+                field: LISTING_ID
+
+      - name: BOOKING_STATUS
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - confirmed
+                  - cancelled
+
+      - name: TOTAL_BOOKING_CHARGES
+        data_tests:
+          - not_null
+
+  - name: slv_listings
+    description: "Cleaned and standardized listing records."
+
+    columns:
+      - name: LISTING_ID
+        description: "Unique identifier for each listing."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: HOST_ID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('slv_hosts')
+                field: HOST_ID
+
+      - name: PROPERTY_TYPE
+        data_tests:
+          - not_null
+
+      - name: ROOM_TYPE
+        data_tests:
+          - not_null
+
+      - name: PRICE_PER_NIGHT
+        data_tests:
+          - not_null
+
+  - name: slv_hosts
+    description: "Cleaned and standardized host records."
+
+    columns:
+      - name: HOST_ID
+        description: "Unique identifier for each host."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: HOST_NAME
+        data_tests:
+          - not_null
+
+      - name: HOST_SINCE
+        data_tests:
+          - not_null
+
+      - name: IS_SUPERHOST
+        data_tests:
+          - not_null
+
+      - name: RESPONSE_RATE
+        data_tests:
+          - not_null
+

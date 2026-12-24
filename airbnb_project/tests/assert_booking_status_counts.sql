@@ -1,0 +1,4 @@
+SELECT *
+FROM {{ ref('mart_booking_performance') }}
+WHERE TOTAL_BOOKINGS
+    != CONFIRMED_BOOKINGS + CANCELLED_BOOKINGS

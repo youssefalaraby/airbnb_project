@@ -1,10 +1,23 @@
 # Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+# dbt generated files
+**/target/
+**/dbt_packages/
+**/logs/
 
-# Virtual environments
-.venv
+# Credentials
+**/profiles.yml
+**/.env
+**/.env.*
+
+# Python
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

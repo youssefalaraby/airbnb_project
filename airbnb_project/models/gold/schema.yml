@@ -1,0 +1,210 @@
+
+version: 2
+
+models:
+
+  - name: dim_date
+    description: "Date dimension for Airbnb booking analysis."
+
+    columns:
+      - name: DATE_KEY
+        data_tests:
+          - unique
+          - not_null
+
+      - name: FULL_DATE
+        data_tests:
+          - unique
+          - not_null
+
+      - name: YEAR_NUMBER
+        data_tests:
+          - not_null
+
+      - name: MONTH_NUMBER
+        data_tests:
+          - not_null
+
+      - name: DAY_OF_MONTH
+        data_tests:
+          - not_null
+
+
+  - name: dim_listings
+    description: "Dimension table containing current listing attributes."
+
+    columns:
+      - name: LISTING_KEY
+        data_tests:
+          - unique
+          - not_null
+
+      - name: LISTING_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: HOST_ID
+        data_tests:
+          - not_null
+
+      - name: PROPERTY_TYPE
+        data_tests:
+          - not_null
+
+      - name: ROOM_TYPE
+        data_tests:
+          - not_null
+
+      - name: PRICE_PER_NIGHT
+        data_tests:
+          - not_null
+
+
+  - name: dim_hosts
+    description: "Dimension table containing current host attributes."
+
+    columns:
+      - name: HOST_KEY
+        data_tests:
+          - unique
+          - not_null
+
+      - name: HOST_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: HOST_NAME
+        data_tests:
+          - not_null
+
+      - name: HOST_SINCE
+        data_tests:
+          - not_null
+
+      - name: IS_SUPERHOST
+        data_tests:
+          - not_null
+
+      - name: RESPONSE_RATE
+        data_tests:
+          - not_null
+
+
+  - name: fact_bookings
+    description: "Booking fact table with one row per booking."
+
+    columns:
+      - name: BOOKING_ID
+        description: "Unique identifier for each booking."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: DATE_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: DATE_KEY
+
+      - name: LISTING_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_listings')
+                field: LISTING_KEY
+
+      - name: HOST_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hosts')
+                field: HOST_KEY
+
+      - name: NIGHTS_BOOKED
+        data_tests:
+          - not_null
+
+      - name: BOOKING_AMOUNT
+        data_tests:
+          - not_null
+
+      - name: CLEANING_FEE
+        data_tests:
+          - not_null
+
+      - name: SERVICE_FEE
+        data_tests:
+          - not_null
+
+      - name: TOTAL_BOOKING_CHARGES
+        data_tests:
+          - not_null
+
+      - name: BOOKING_STATUS
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - confirmed
+                  - cancelled
+  - name: mart_booking_performance
+    description: "Monthly booking performance analytics mart."
+
+    columns:
+      - name: MONTH_KEY
+        description: "First day of the booking month."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: TOTAL_BOOKINGS
+        data_tests:
+          - not_null
+
+      - name: CONFIRMED_BOOKINGS
+        data_tests:
+          - not_null
+
+      - name: CANCELLED_BOOKINGS
+        data_tests:
+          - not_null
+  - name: mart_host_performance
+    description: "Host-level performance analytics mart."
+
+    columns:
+      - name: HOST_KEY
+        data_tests:
+          - unique
+          - not_null
+
+      - name: HOST_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: HOST_NAME
+        data_tests:
+          - not_null
+
+      - name: TOTAL_LISTINGS
+        data_tests:
+          - not_null
+
+      - name: TOTAL_BOOKINGS
+        data_tests:
+          - not_null
+
+      - name: CONFIRMED_BOOKINGS
+        data_tests:
+          - not_null
+
+      - name: CANCELLED_BOOKINGS
+        data_tests:
+          - not_null

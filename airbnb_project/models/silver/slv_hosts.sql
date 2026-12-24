@@ -1,0 +1,15 @@
+
+SELECT
+    HOST_ID,
+
+    TRIM(HOST_NAME) AS HOST_NAME,
+
+    TO_DATE(HOST_SINCE) AS HOST_SINCE,
+
+    IS_SUPERHOST,
+
+    RESPONSE_RATE,
+
+    CREATED_AT
+
+FROM {{ ref('brz_hosts') }}

@@ -1,0 +1,18 @@
+
+version: 2
+
+sources:
+  - name: airbnb
+    description: "Raw Airbnb data stored in Snowflake."
+    database: AIRBNB
+    schema: STAGING
+
+    tables:
+      - name: listings
+        description: "Raw Airbnb listings data."
+
+      - name: hosts
+        description: "Raw Airbnb hosts data."
+
+      - name: bookings
+        description: "Raw Airbnb bookings data."
