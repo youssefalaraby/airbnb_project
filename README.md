@@ -7,8 +7,8 @@ The project demonstrates a layered data warehouse workflow using **Amazon S3, Sn
 > **Important:** The source datasets were provided without complete business documentation. Business definitions and assumptions are documented below and should not be interpreted as official Airbnb business rules.
 
 ## Architecture
+<img width="3760" height="1640" alt="AdobeExpressPhotos_6632d38973ba47aa83805d4f4593bd05_CopyEdited" src="https://github.com/user-attachments/assets/86cab71b-7f11-487e-a3ae-a58c91db0dbf" />
 
-![Airbnb project architecture](airbnb_project_architecture.png)
 
 ### Architecture flow
 
